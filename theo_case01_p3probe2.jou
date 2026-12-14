@@ -1,0 +1,10 @@
+; Project 478 - probe 2: list monitor menus (no settings changed)
+/solve/monitors/statistic
+?
+/solve/report-definitions
+?
+/solve/report-definitions/add
+?
+/define/periodic-conditions
+?
+/

@@ -1,0 +1,36 @@
+; Project 478 - Stage C mesh independence - mesh medium_100x20 (settings identical to validated case01)
+/file/read-case "case01_C_medium_100x20.msh"
+yes
+/mesh/check
+/mesh/quality
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 10000 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 378 0.5 300 1 0
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-9
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-heated surface-areaavg field wall-shear surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-heated tau-top () file-name "case01_C_medium_100x20_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 6000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case01_C_medium_100x20_run1.cas.h5"
+/surface/line-surface midline 0.01 0 0.01 0.002
+/report/surface-integrals/area-weighted-avg heated_wall () temperature no
+/report/surface-integrals/flow-rate midline () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+/report/surface-integrals/mass-weighted-avg periodic_in () temperature no
+/report/surface-integrals/mass-weighted-avg periodic_out () temperature no
+/report/surface-integrals/area-weighted-avg midline () x-velocity no
+/report/surface-integrals/area-weighted-avg heated_wall () wall-shear no
+/report/surface-integrals/area-weighted-avg top_wall () wall-shear no
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "case01_C_medium_100x20_post.cas.h5"
+; read back periodic pressure gradient (journal end keeps current values)
+/define/periodic-conditions/massflow-rate-specification

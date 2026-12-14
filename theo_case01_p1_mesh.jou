@@ -1,0 +1,5 @@
+; Project 478 - case01 smooth channel - Part 1: read mesh, check, quality (B4)
+/file/read-case "case01_smooth_mesh_v1.msh"
+/mesh/check
+/mesh/quality
+/mesh/modify-zones/list-zones

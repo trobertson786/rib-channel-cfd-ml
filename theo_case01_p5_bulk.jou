@@ -1,0 +1,8 @@
+; Project 478 - case01 - Part 5 (B8): bulk temperature at mid-module
+; T_bulk = (integral rho*u*T dA) / (integral rho*u dA) on midline (x = 10 mm)
+/report/surface-integrals/flow-rate midline () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+; cross-checks on real face zones
+/report/surface-integrals/mass-weighted-avg periodic_in () temperature no
+/report/surface-integrals/mass-weighted-avg periodic_out () temperature no
+/report/surface-integrals/mass-flow-rate periodic_in () no

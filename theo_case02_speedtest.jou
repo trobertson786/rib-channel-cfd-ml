@@ -1,0 +1,17 @@
+; Project 478 - Stage D speed test: solve flow, then freeze flow (constant properties -> one-way coupling) and solve energy only
+; probe: list submenus (for documentation)
+/solve/set/pseudo-time-method
+
+/solve/set/equations
+
+/file/read-case "C:/Users/theof/Documents/CFD_478/case02_rib_v1.cas.h5"
+yes
+/solve/report-files/edit monitors file-name "C:/Users/theof/Documents/CFD_478/case02_speedtest_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 500
+/solve/set/equations/flow no
+/solve/iterate 4000
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/case02_speedtest_v1.cas.h5"
+/solve/set/equations/flow yes
+/solve/iterate 20
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/case02_speedtest_v1_check.cas.h5"

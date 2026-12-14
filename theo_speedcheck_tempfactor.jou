@@ -1,0 +1,26 @@
+; speed check: case02 geometry, flow default pseudo-time, temperature-only pseudo-time factor 20, energy 1e-11
+; ===== ex00_case02_check: P=4 mm e=0.4 mm, q'=8333.333333 W/m2 (heat per module = 40 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/examples/ex00_case02_check.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8333.333333333 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/examples/ex00_case02_check_v2_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/examples/ex00_case02_check_v2_post.cas.h5"

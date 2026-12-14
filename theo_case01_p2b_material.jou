@@ -1,0 +1,7 @@
+; Project 478 - case01 - Part 2b (B5): energy check, fluid material, list options
+/define/models/energy?
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/list-zones
+/define/boundary-conditions/set/wall ?
+/define/periodic-conditions ?
+/report/materials? 

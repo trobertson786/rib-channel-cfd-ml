@@ -1,0 +1,33 @@
+{
+ "case": "d001_post",
+ "cells": 1704,
+ "fluid_area": 1.9169324114035563e-06,
+ "Tw_heated_all": 312.06292240829794,
+ "Tw_floor": 312.6434395373343,
+ "Q_heated_Wpm": 10.037641675769429,
+ "bulk_station_mm": 0.17949612581804972,
+ "bulk_bracket_mm": [
+  0.155449694,
+  0.179496126
+ ],
+ "Tb_cells_midcolumn": 299.9202844604596,
+ "mdot_midcolumn": 0.2507498306554432,
+ "U_bulk": 0.12560099712254216,
+ "dpdx_Pa_per_m": 599.8174086415892,
+ "Nu_all": 5.490295185696017,
+ "Nu_floor": 5.239790465797143,
+ "f": 0.07618066314695424,
+ "Re": 499.9999922472583,
+ "fRe": 38.09033098286812,
+ "Nu_over_Nu0": 1.0195534235275798,
+ "f_over_f0": 1.5870971242861716,
+ "eta": 0.8740618244139393,
+ "floor_shear_sign_changes_mm": [
+  0.3394326386367238,
+  0.6668263565664029
+ ],
+ "floor_negative_to_positive_distances_from_trailing_edge_mm": [
+  0.6984248902728232
+ ],
+ "shear_sign_note": "floor tau_x at x=0.9P = -0.1094 Pa, at x=0.05P = -0.1316 Pa"
+}

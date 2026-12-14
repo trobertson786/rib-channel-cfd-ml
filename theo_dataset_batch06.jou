@@ -1,0 +1,626 @@
+; Project 478 dataset batch 6: d126-d150 (make_dataset.py)
+; ===== d126: P=2.10408 mm e=0.535182 mm, q'=6628.184091 W/m2 (heat per module = 21.0408 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d126.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 6628.184091111 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d126_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d126_post.cas.h5"
+; ===== d127: P=5.10622 mm e=0.885444 mm, q'=7424.951962 W/m2 (heat per module = 51.0622 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d127.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 7424.951961604 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d127_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d127_post.cas.h5"
+; ===== d128: P=14.3442 mm e=0.984984 mm, q'=8792.477139 W/m2 (heat per module = 143.442 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d128.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8792.477138768 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d128_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d128_post.cas.h5"
+; ===== d129: P=1.74536 mm e=0.211709 mm, q'=8047.664127 W/m2 (heat per module = 17.4536 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d129.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8047.664126857 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d129_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d129_post.cas.h5"
+; ===== d130: P=6.27767 mm e=0.360663 mm, q'=8969.386446 W/m2 (heat per module = 62.7767 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d130.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8969.386445828 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d130_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d130_post.cas.h5"
+; ===== d131: P=4.59475 mm e=0.337347 mm, q'=8719.611966 W/m2 (heat per module = 45.9475 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d131.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8719.611965832 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d131_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d131_post.cas.h5"
+; ===== d132: P=9.48228 mm e=0.72676 mm, q'=8670.860425 W/m2 (heat per module = 94.8228 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d132.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8670.860425218 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d132_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d132_post.cas.h5"
+; ===== d133: P=3.92619 mm e=0.719709 mm, q'=7317.322560 W/m2 (heat per module = 39.2619 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d133.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 7317.322559526 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d133_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d133_post.cas.h5"
+; ===== d134: P=9.05102 mm e=0.711709 mm, q'=8641.054639 W/m2 (heat per module = 90.5102 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d134.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8641.054639103 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d134_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d134_post.cas.h5"
+; ===== d135: P=4.17498 mm e=0.256303 mm, q'=8906.460306 W/m2 (heat per module = 41.7498 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d135.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8906.460305656 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d135_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d135_post.cas.h5"
+; ===== d136: P=2.67557 mm e=0.959476 mm, q'=5823.389511 W/m2 (heat per module = 26.7557 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d136.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 5823.389510843 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d136_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d136_post.cas.h5"
+; ===== d137: P=3.30296 mm e=0.486485 mm, q'=7724.540863 W/m2 (heat per module = 33.0296 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d137.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 7724.540862910 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d137_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d137_post.cas.h5"
+; ===== d138: P=15.049 mm e=0.940085 mm, q'=8889.387530 W/m2 (heat per module = 150.49 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d138.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8889.387529642 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d138_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d138_post.cas.h5"
+; ===== d139: P=5.44209 mm e=0.418534 mm, q'=8666.909403 W/m2 (heat per module = 54.4209 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d139.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8666.909402678 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d139_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d139_post.cas.h5"
+; ===== d140: P=6.81389 mm e=0.609506 mm, q'=8482.476585 W/m2 (heat per module = 68.1389 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d140.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8482.476584815 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d140_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d140_post.cas.h5"
+; ===== d141: P=2.64625 mm e=0.757903 mm, q'=6358.031843 W/m2 (heat per module = 26.4625 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d141.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 6358.031842883 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d141_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d141_post.cas.h5"
+; ===== d142: P=14.9943 mm e=0.873231 mm, q'=8956.761897 W/m2 (heat per module = 149.943 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d142.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8956.761897234 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d142_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d142_post.cas.h5"
+; ===== d143: P=8.42486 mm e=0.454117 mm, q'=9026.866708 W/m2 (heat per module = 84.2486 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d143.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 9026.866708209 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d143_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d143_post.cas.h5"
+; ===== d144: P=3.37187 mm e=0.306936 mm, q'=8459.828143 W/m2 (heat per module = 33.7187 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d144.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8459.828142953 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d144_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d144_post.cas.h5"
+; ===== d145: P=4.23124 mm e=0.804021 mm, q'=7246.165090 W/m2 (heat per module = 42.3124 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d145.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 7246.165090137 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d145_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d145_post.cas.h5"
+; ===== d146: P=9.13923 mm e=0.799277 mm, q'=8511.280411 W/m2 (heat per module = 91.3923 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d146.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8511.280410895 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d146_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d146_post.cas.h5"
+; ===== d147: P=5.96022 mm e=0.508522 mm, q'=8542.344650 W/m2 (heat per module = 59.6022 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d147.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8542.344649592 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d147_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d147_post.cas.h5"
+; ===== d148: P=4.30912 mm e=0.404836 mm, q'=8418.234827 W/m2 (heat per module = 43.0912 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d148.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8418.234826937 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d148_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d148_post.cas.h5"
+; ===== d149: P=3.16962 mm e=0.400169 mm, q'=7984.011846 W/m2 (heat per module = 31.6962 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d149.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 7984.011846181 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d149_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d149_post.cas.h5"
+; ===== d150: P=3.78851 mm e=0.917703 mm, q'=6736.427065 W/m2 (heat per module = 37.8851 W/m)
+/file/read-case "C:/Users/theof/Documents/CFD_478/dataset/d150.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 6736.427065051 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top () file-name "C:/Users/theof/Documents/CFD_478/dataset/d150_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 3000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/report/surface-integrals/integral heated_wall () heat-flux no
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/dataset/d150_post.cas.h5"

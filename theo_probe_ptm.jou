@@ -1,0 +1,6 @@
+; probe pseudo-time menus (no settings changed)
+/solve/set/pseudo-time-method/relaxation-factors
+
+/solve/set/pseudo-time-method/advanced-options
+
+/solve/set/pseudo-time-method/global-time-step-settings

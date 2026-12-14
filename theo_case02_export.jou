@@ -1,0 +1,3 @@
+; Project 478 - Stage D - export cell-centre field data for contour/streamline plots (no settings changed)
+/file/export/ascii "case02_rib_v1_field.txt" fluid () yes x-velocity y-velocity temperature pressure () no
+/file/export/ascii "case02_rib_v1_heatedwall.txt" heated_wall () yes temperature wall-shear x-wall-shear () no

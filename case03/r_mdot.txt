@@ -1,0 +1,5 @@
+                         "Surface Integral Report"
+
+                  Mass Flow Rate               [kg/s]
+-------------------------------- --------------------
+                         midline          -0.25075001

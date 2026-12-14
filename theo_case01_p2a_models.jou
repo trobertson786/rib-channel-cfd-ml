@@ -1,0 +1,9 @@
+; Project 478 - case01 - Part 2a (B5): periodic pair, models, material
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/steady yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/mesh/modify-zones/list-zones
+/define/materials/list-materials

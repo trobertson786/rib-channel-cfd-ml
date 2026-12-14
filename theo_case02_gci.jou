@@ -1,0 +1,76 @@
+; Project 478 - Stage D GCI level 0.77 - case02 first ribbed module: e=0.4 mm, w=0.4 mm, P=4 mm, rib at x=0.8-1.2 mm (centred P/4)
+; heated_wall = floor + rib top + 2 rib sides (length P+2e = 4.8 mm); q' = 10000*P/(P+2e) = 8333.333 W/m2 -> 40 W/m = q*P
+/file/read-case "case02_rib_e04_w04_P4_L0.77.msh"
+yes
+/mesh/check
+/mesh/quality
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8333.333333 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-9
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-definitions/add tau-heated surface-areaavg field wall-shear surface-names heated_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top tau-heated () file-name "case02_rib_L077_monitors.out" q
+/solve/initialize/hyb-initialization
+/file/write-case "case02_rib_L077_v1.cas.h5"
+/solve/iterate 8000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case02_rib_L077_v1_run1.cas.h5"
+/surface/line-surface midline 0.002 0.0 0.002 0.002
+/report/surface-integrals/area-weighted-avg heated_wall () temperature no
+/report/surface-integrals/flow-rate midline () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+/report/surface-integrals/mass-weighted-avg periodic_in () temperature no
+/report/surface-integrals/mass-weighted-avg periodic_out () temperature no
+/report/surface-integrals/area-weighted-avg midline () x-velocity no
+/report/surface-integrals/area-weighted-avg top_wall () temperature no
+/report/surface-integrals/integral heated_wall () heat-flux no
+/report/surface-integrals/area-weighted-avg top_wall () wall-shear no
+/file/write-case-data "case02_rib_L077_v1_post.cas.h5"
+/report/forces/wall-forces yes 1 0 no
+; read back periodic pressure gradient (journal end keeps current values)
+; Project 478 - Stage D GCI level 1.3 - case02 first ribbed module: e=0.4 mm, w=0.4 mm, P=4 mm, rib at x=0.8-1.2 mm (centred P/4)
+; heated_wall = floor + rib top + 2 rib sides (length P+2e = 4.8 mm); q' = 10000*P/(P+2e) = 8333.333 W/m2 -> 40 W/m = q*P
+/file/read-case "case02_rib_e04_w04_P4_L1.3.msh"
+yes
+/mesh/check
+/mesh/quality
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 8333.333333 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-9
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-definitions/add tau-heated surface-areaavg field wall-shear surface-names heated_wall () q
+/solve/report-files/add monitors report-defs twall-heated tau-top tau-heated () file-name "case02_rib_L13_monitors.out" q
+/solve/initialize/hyb-initialization
+/file/write-case "case02_rib_L13_v1.cas.h5"
+/solve/iterate 8000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case02_rib_L13_v1_run1.cas.h5"
+/surface/line-surface midline 0.002 0.0 0.002 0.002
+/report/surface-integrals/area-weighted-avg heated_wall () temperature no
+/report/surface-integrals/flow-rate midline () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+/report/surface-integrals/mass-weighted-avg periodic_in () temperature no
+/report/surface-integrals/mass-weighted-avg periodic_out () temperature no
+/report/surface-integrals/area-weighted-avg midline () x-velocity no
+/report/surface-integrals/area-weighted-avg top_wall () temperature no
+/report/surface-integrals/integral heated_wall () heat-flux no
+/report/surface-integrals/area-weighted-avg top_wall () wall-shear no
+/file/write-case-data "case02_rib_L13_v1_post.cas.h5"
+/report/forces/wall-forces yes 1 0 no
+; read back periodic pressure gradient (journal end keeps current values)

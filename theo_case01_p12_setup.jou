@@ -1,0 +1,20 @@
+; Project 478 - case01 smooth channel - Parts 1+2 combined (B4, B5)
+; --- B4 mesh ---
+/file/read-case "case01_smooth_mesh_v1.msh"
+/mesh/check
+/mesh/quality
+; --- B5 periodic pair (translational, auto vector) ---
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+; --- B5 models ---
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+; (energy query line removed - it prompts)
+; --- B5 material: water-liquid (constant properties from database) ---
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+; --- B5 walls: heated_wall q = 10000 W/m2; top_wall left at default 0 W/m2 (adiabatic) ---
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 10000 q
+/define/boundary-conditions/list-zones
+/report/summary no
+/file/write-case "case01_smooth_v1_setupA.cas.h5"

@@ -1,0 +1,3 @@
+; Project 478 - display only: load the solved case02 result (no iterations)
+/file/read-case-data "C:/Users/theof/Documents/CFD_478/case02_rib_v1_post.cas.h5"
+yes

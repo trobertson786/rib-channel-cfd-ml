@@ -1,0 +1,4 @@
+; speed test 3: continue speedtest2 with a tighter energy target (1e-11) to check when T_w is truly flat
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/iterate 3000
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/case02_speedtest3_v1.cas.h5"

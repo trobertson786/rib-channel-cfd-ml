@@ -1,0 +1,18 @@
+; Project 478 - case01 - Part 4: continue to full energy convergence, save, B8 reports
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/iterate 2000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case01_smooth_v1_run1.cas.h5"
+; --- B8: vertical line across channel at mid-module x = 10 mm ---
+/surface/line-surface midline 0.01 0 0.01 0.002
+/report/surface-integrals/mass-weighted-avg midline () temperature no
+/report/surface-integrals/area-weighted-avg heated_wall () temperature no
+/report/surface-integrals/area-weighted-avg top_wall () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+/report/surface-integrals/area-weighted-avg midline () x-velocity no
+/report/surface-integrals/area-weighted-avg heated_wall () wall-shear no
+/report/surface-integrals/area-weighted-avg top_wall () wall-shear no
+/report/surface-integrals/integral heated_wall () heat-flux no
+; read back periodic settings (prompts show current values; journal end keeps them)
+/define/periodic-conditions/massflow-rate-specification

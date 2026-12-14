@@ -1,0 +1,75 @@
+; theo_case01.jou - Project 478, case01 smooth channel. All Fluent commands run on 8 Nov 2026, in order.
+; Run via File > Read > Journal in standalone Fluent 2026 R1 (2D, dp, 1 process), working dir Documents\CFD_478.
+
+; ===== theo_case01_p12_setup.jou =====
+; Project 478 - case01 smooth channel - Parts 1+2 combined (B4, B5)
+; --- B4 mesh ---
+/file/read-case "case01_smooth_mesh_v1.msh"
+/mesh/check
+/mesh/quality
+; --- B5 periodic pair (translational, auto vector) ---
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+; --- B5 models ---
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+; (energy query line removed - it prompts)
+; --- B5 material: water-liquid (constant properties from database) ---
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+; --- B5 walls: heated_wall q = 10000 W/m2; top_wall left at default 0 W/m2 (adiabatic) ---
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 10000 q
+/define/boundary-conditions/list-zones
+/report/summary no
+/file/write-case "case01_smooth_v1_setupA.cas.h5"
+
+; ===== theo_case01_p3_solve.jou =====
+; Project 478 - case01 - Part 3 (B5 periodic flow, B6 init, B7 convergence + solve)
+; periodic: mdot' = 0.25075 kg/s per m depth (Re=500), dp/dx guess 378 Pa/m, relax 0.5, Tbulk,up = 300 K, flow +x
+/define/periodic-conditions/massflow-rate-specification 0.25075 378 0.5 300 1 0
+; residual criteria: continuity, x-vel, y-vel = 1e-6 ; energy = 1e-9
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-9
+; report monitors: heated wall average T, wall shear on both walls (dp/dx = (tau_b + tau_t)/H)
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-heated surface-areaavg field wall-shear surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add case01-monitors report-defs twall-heated tau-heated tau-top () file-name "case01_smooth_v1_monitors.out" q
+/solve/report-plots/add twall-plot report-defs twall-heated () q
+/solve/report-plots/add tau-plot report-defs tau-heated tau-top () q
+/solve/initialize/hyb-initialization
+/file/write-case "case01_smooth_v1.cas.h5"
+/solve/iterate 1500
+; keep iterating 300 more with residual stopping off, to show monitors flat for >= 200 iterations
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case01_smooth_v1.cas.h5"
+
+; ===== theo_case01_p4_post.jou =====
+; Project 478 - case01 - Part 4: continue to full energy convergence, save, B8 reports
+/solve/monitors/residual/check-convergence yes yes yes yes
+/solve/iterate 2000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case01_smooth_v1_run1.cas.h5"
+; --- B8: vertical line across channel at mid-module x = 10 mm ---
+/surface/line-surface midline 0.01 0 0.01 0.002
+/report/surface-integrals/mass-weighted-avg midline () temperature no
+/report/surface-integrals/area-weighted-avg heated_wall () temperature no
+/report/surface-integrals/area-weighted-avg top_wall () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+/report/surface-integrals/area-weighted-avg midline () x-velocity no
+/report/surface-integrals/area-weighted-avg heated_wall () wall-shear no
+/report/surface-integrals/area-weighted-avg top_wall () wall-shear no
+/report/surface-integrals/integral heated_wall () heat-flux no
+; read back periodic settings (prompts show current values; journal end keeps them)
+/define/periodic-conditions/massflow-rate-specification
+
+; ===== theo_case01_p5_bulk.jou =====
+; Project 478 - case01 - Part 5 (B8): bulk temperature at mid-module
+; T_bulk = (integral rho*u*T dA) / (integral rho*u dA) on midline (x = 10 mm)
+/report/surface-integrals/flow-rate midline () temperature no
+/report/surface-integrals/mass-flow-rate midline () no
+; cross-checks on real face zones
+/report/surface-integrals/mass-weighted-avg periodic_in () temperature no
+/report/surface-integrals/mass-weighted-avg periodic_out () temperature no
+/report/surface-integrals/mass-flow-rate periodic_in () no

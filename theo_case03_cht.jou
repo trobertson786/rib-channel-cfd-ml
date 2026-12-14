@@ -1,0 +1,34 @@
+; Project 478 - case03 CONJUGATE demo: case02 geometry (e=0.4, w=0.4, P=4 mm) with a solid COPPER rib.
+; q = 10 kW/m2 on the whole bottom (floor + rib base) -> 40 W/m, no flux scaling. Fluid settings identical to case02.
+/file/read-case "C:/Users/theof/Documents/CFD_478/case03/case03_cht_e04_w04_P4.msh"
+yes
+/mesh/check
+/mesh/modify-zones/make-periodic periodic_in periodic_out no yes yes
+/define/models/solver/pressure-based yes
+/define/models/viscous/laminar yes
+/define/models/energy yes , , , ,
+/define/materials/copy fluid water-liquid
+/define/materials/copy solid copper
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/solid rib () material yes copper q
+/define/boundary-conditions/set/wall heated_floor heated_ribbase () thermal-bc yes heat-flux heat-flux no 10000 q
+/define/periodic-conditions/massflow-rate-specification 0.25075 500 0.5 300 1 0
+/solve/set/pseudo-time-method/advanced-options/temperature yes 20
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-11
+/solve/report-definitions/add tbase surface-areaavg field temperature surface-names heated_floor heated_ribbase () q
+/solve/report-files/add monitors report-defs tbase () file-name "C:/Users/theof/Documents/CFD_478/case03/case03_monitors.out" q
+/solve/initialize/hyb-initialization
+/solve/iterate 4000
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 100
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/case03/case03_cht_v1_post.cas.h5"
+/surface/line-surface midline 0.002 0.0 0.002 0.002
+/report/surface-integrals/area-weighted-avg heated_floor heated_ribbase () temperature yes "C:/Users/theof/Documents/CFD_478/case03/r_Tbase.txt"
+/report/surface-integrals/area-weighted-avg heated_floor () temperature yes "C:/Users/theof/Documents/CFD_478/case03/r_Tfloor.txt"
+/report/surface-integrals/area-weighted-avg rib_interface () temperature yes "C:/Users/theof/Documents/CFD_478/case03/r_Trib.txt"
+/report/surface-integrals/flow-rate midline () temperature yes "C:/Users/theof/Documents/CFD_478/case03/r_flowT.txt"
+/report/surface-integrals/mass-flow-rate midline () yes "C:/Users/theof/Documents/CFD_478/case03/r_mdot.txt"
+/report/surface-integrals/integral heated_floor heated_ribbase () heat-flux yes "C:/Users/theof/Documents/CFD_478/case03/r_Qin.txt"
+/report/surface-integrals/integral rib_interface () heat-flux yes "C:/Users/theof/Documents/CFD_478/case03/r_Qrib.txt"
+/report/surface-integrals/integral heated_floor () heat-flux yes "C:/Users/theof/Documents/CFD_478/case03/r_Qfloor.txt"

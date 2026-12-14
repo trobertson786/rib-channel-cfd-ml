@@ -1,0 +1,6 @@
+; Project 478 - case01 - Part 2c (B5): water on fluid zone, heated wall flux, save
+/define/materials/copy fluid water-liquid
+/define/boundary-conditions/set/fluid fluid () material yes water-liquid q
+/define/boundary-conditions/set/wall heated_wall () thermal-bc yes heat-flux heat-flux no 10000 q
+/define/boundary-conditions/list-zones
+/file/write-case "case01_smooth_v1_setupA.cas.h5"

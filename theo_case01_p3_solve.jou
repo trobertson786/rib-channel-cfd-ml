@@ -1,0 +1,19 @@
+; Project 478 - case01 - Part 3 (B5 periodic flow, B6 init, B7 convergence + solve)
+; periodic: mdot' = 0.25075 kg/s per m depth (Re=500), dp/dx guess 378 Pa/m, relax 0.5, Tbulk,up = 300 K, flow +x
+/define/periodic-conditions/massflow-rate-specification 0.25075 378 0.5 300 1 0
+; residual criteria: continuity, x-vel, y-vel = 1e-6 ; energy = 1e-9
+/solve/monitors/residual/convergence-criteria 1e-6 1e-6 1e-6 1e-9
+; report monitors: heated wall average T, wall shear on both walls (dp/dx = (tau_b + tau_t)/H)
+/solve/report-definitions/add twall-heated surface-areaavg field temperature surface-names heated_wall () q
+/solve/report-definitions/add tau-heated surface-areaavg field wall-shear surface-names heated_wall () q
+/solve/report-definitions/add tau-top surface-areaavg field wall-shear surface-names top_wall () q
+/solve/report-files/add case01-monitors report-defs twall-heated tau-heated tau-top () file-name "case01_smooth_v1_monitors.out" q
+/solve/report-plots/add twall-plot report-defs twall-heated () q
+/solve/report-plots/add tau-plot report-defs tau-heated tau-top () q
+/solve/initialize/hyb-initialization
+/file/write-case "case01_smooth_v1.cas.h5"
+/solve/iterate 1500
+; keep iterating 300 more with residual stopping off, to show monitors flat for >= 200 iterations
+/solve/monitors/residual/check-convergence no no no no
+/solve/iterate 300
+/file/write-case-data "case01_smooth_v1.cas.h5"

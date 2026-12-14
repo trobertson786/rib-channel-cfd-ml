@@ -1,0 +1,4 @@
+; Project 478 - probe: list periodic-conditions menu (no settings changed)
+/define/periodic-conditions
+/
+/define/periodic-conditions/massflow-rate-specification

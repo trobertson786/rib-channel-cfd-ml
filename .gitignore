@@ -1,0 +1,29 @@
+# --- Fluent / Ansys outputs (large, regenerable from the scripts and journals) ---
+*.msh
+*.cas.h5
+*.dat.h5
+*.h5
+*.trn
+*.out
+*.dat
+backup_monitors/
+
+# Workbench project (binary, only the Stage A baseline)
+*.wbpj
+rib478_files/
+
+# Machine-specific Fluent clean-up scripts
+cleanup-fluent-*.bat
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

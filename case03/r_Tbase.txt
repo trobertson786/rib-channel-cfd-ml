@@ -1,0 +1,9 @@
+                         "Surface Integral Report"
+
+           Area-Weighted Average
+              Static Temperature                  [K]
+-------------------------------- --------------------
+                    heated_floor            312.91931
+                  heated_ribbase            311.13068
+                ---------------- --------------------
+                             Net            312.74045

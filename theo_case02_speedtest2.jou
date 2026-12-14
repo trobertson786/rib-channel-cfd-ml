@@ -1,0 +1,11 @@
+; Project 478 - speed test 2: larger pseudo-time step (aggressive length scale, factor 10), temperature explicit relaxation 1
+/file/read-case "C:/Users/theof/Documents/CFD_478/case02_rib_v1.cas.h5"
+yes
+/solve/report-files/edit monitors file-name "C:/Users/theof/Documents/CFD_478/case02_speedtest2_monitors.out" q
+/solve/set/pseudo-time-method/global-time-step-settings yes 0 10
+/solve/set/pseudo-time-method/relaxation-factors/temperature 1
+/solve/initialize/hyb-initialization
+/solve/iterate 4000
+/file/write-case-data "C:/Users/theof/Documents/CFD_478/case02_speedtest2_v1.cas.h5"
+; probe the per-equation (temperature) pseudo-time prompt (journal end keeps defaults)
+/solve/set/pseudo-time-method/advanced-options/temperature
